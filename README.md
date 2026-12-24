@@ -11,9 +11,10 @@
 | --- | --- |
 | 脚本名称 | Musicbed界面汉化 |
 | 英文名 | `musicbed-ui-zh` |
-| 当前版本 | v1.0.2 |
+| 当前版本 | v1.0.3 |
 | 作者 | 羊阿闹 |
 | GitHub 仓库 | <https://github.com/Natsusomekeishi/musicbed-ui-zh> |
+| Greasy Fork | <https://greasyfork.org/zh-CN/scripts/612724> |
 | B 站主页 | <https://space.bilibili.com/23785358> |
 | 脚本图标 | Musicbed 官方 Logo（`@icon`） |
 | 开源协议 | [GPL-3.0-or-later](./LICENSE) |
@@ -36,7 +37,13 @@
 
 ## 安装
 
-### 方式一：从 GitHub 安装（推荐）
+### 方式一：从 Greasy Fork 安装（最省事）
+
+1. 安装任意用户脚本管理器，例如 [Tampermonkey](https://www.tampermonkey.net/) 或 Violentmonkey。
+2. 打开 [Greasy Fork 脚本页](https://greasyfork.org/zh-CN/scripts/612724)，点击「安装此脚本」。
+3. 打开 <https://www.musicbed.com/>，脚本自动运行。
+
+### 方式二：从 GitHub 安装
 
 1. 安装任意用户脚本管理器，例如 [Tampermonkey](https://www.tampermonkey.net/) 或 Violentmonkey。
 2. 点击 [安装脚本](https://raw.githubusercontent.com/Natsusomekeishi/musicbed-ui-zh/main/musicbed-ui-zh.user.js)，在脚本管理器弹窗中点击「安装」。
@@ -44,7 +51,7 @@
 
 脚本已配置 `@updateURL` / `@downloadURL`，后续版本发布后会在脚本管理器检查更新时自动获取。
 
-### 方式二：手动安装
+### 方式三：手动安装
 
 下载本仓库的 `musicbed-ui-zh.user.js`，拖进浏览器窗口，在脚本管理器弹窗中点击「安装」。
 也可以在脚本管理器的管理面板中「新建脚本」→ 粘贴脚本全文 → 保存。
@@ -56,6 +63,7 @@
 - 显示 **中**：汉化已开启
 - 点击后页面刷新，按钮变为 **EN**，汉化关闭
 - 再点一次重新开启
+- 页面底部出现播放栏等固定条时，按钮会自动上移避让，不会被打遮住
 
 ## 自定义词条
 
@@ -76,6 +84,13 @@
 - `LICENSE` —— GPL-3.0 开源协议全文
 
 ## 更新日志
+
+### v1.0.3
+
+- 脚本标题去掉「（羊阿闹）」，统一为「Musicbed界面汉化」
+- 左下角「中 / EN」开关自动探测底部固定栏（如播放栏）并上移避让，不再被遮挡
+- 开关尺寸与对比度略微提高，更容易看清
+- 开关被页面移除时自动补回
 
 ### v1.0.2
 

@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Musicbed界面汉化（羊阿闹）
+// @name         Musicbed界面汉化
 // @name:zh-CN   Musicbed界面汉化
 // @namespace    https://space.bilibili.com/23785358
-// @version      1.0.2
+// @version      1.0.3
 // @description  Musicbed 界面汉化：翻译顶部导航、左侧筛选分类（流派/情绪/乐器/属性）、页脚与常用固定界面文案；自动适配页面跳转与动态加载内容。
 // @author       羊阿闹
 // @homepageURL  https://github.com/Natsusomekeishi/musicbed-ui-zh
@@ -22,7 +22,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  Musicbed界面汉化
  *  作者：羊阿闹    B 站：https://space.bilibili.com/23785358
-  *  仓库：https://github.com/Natsusomekeishi/musicbed-ui-zh
+ *  仓库：https://github.com/Natsusomekeishi/musicbed-ui-zh
  *  协议：GPL-3.0-or-later
  *
  *  安装后打开 musicbed.com 自动生效，无需任何操作。
@@ -1435,6 +1435,38 @@
   /* =========================================================================
    * 8. 左下角开关
    * ======================================================================= */
+    const TOGGLE_SIZE = 38;
+    const TOGGLE_MARGIN = 14;
+
+    // 页面底部可能出现固定播放栏等，探测其高度，把开关顶到它上方
+    function getBottomInset() {
+      const vh = window.innerHeight;
+      const host = document.getElementById('mb-zh-toggle-host');
+      let top = vh;
+      const points = [
+        [Math.round(window.innerWidth / 2), vh - 2],
+        [Math.round(window.innerWidth * 0.75), vh - 2]
+      ];
+      for (const [x, y] of points) {
+        const stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+        for (const el of stack) {
+          if (el === host || (host && host.contains(el))) continue;
+          const cs = getComputedStyle(el);
+          if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+          const r = el.getBoundingClientRect();
+          if (r.height >= 24 && r.width >= window.innerWidth * 0.5) {
+            top = Math.min(top, r.top);
+            break;
+        }
+      }
+    }
+      return top >= vh ? 0 : Math.max(0, Math.round(vh - top));
+    }
+
+    function placeToggle(host) {
+      host.style.bottom = `${TOGGLE_MARGIN + getBottomInset()}px`;
+    }
+
   function showToggle() {
     if (document.getElementById('mb-zh-toggle-host')) return;
 
@@ -1443,10 +1475,10 @@
     host.style.cssText = [
       'position:fixed',
       'left:14px',
-      'bottom:14px',
+        `bottom:${TOGGLE_MARGIN}px`,
       'z-index:2147483000',
-      'width:34px',
-      'height:34px'
+        `width:${TOGGLE_SIZE}px`,
+        `height:${TOGGLE_SIZE}px`
     ].join(';');
 
     const shadow = host.attachShadow({ mode: 'open' });
@@ -1454,19 +1486,19 @@
       <style>
         :host { all: initial; }
         button {
-          width: 34px;
-          height: 34px;
+            width: ${TOGGLE_SIZE}px;
+            height: ${TOGGLE_SIZE}px;
           padding: 0;
           border: none;
           border-radius: 50%;
-          background: ${enabled ? 'rgba(17,17,17,.72)' : 'rgba(160,160,160,.55)'};
+            background: ${enabled ? 'rgba(17,17,17,.85)' : 'rgba(140,140,140,.85)'};
           color: #fff;
-          font: 600 12px/34px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+            font: 600 13px/${TOGGLE_SIZE}px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
           text-align: center;
           cursor: pointer;
-          opacity: .45;
+            opacity: .9;
           transition: opacity .18s ease, transform .18s ease;
-          box-shadow: 0 2px 8px rgba(0,0,0,.18);
+            box-shadow: 0 2px 10px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.28) inset;
         }
         button:hover { opacity: 1; transform: scale(1.06); }
       </style>
@@ -1476,8 +1508,8 @@
     const button = shadow.querySelector('button');
     button.textContent = enabled ? '中' : 'EN';
     button.title = enabled
-      ? `Musicbed 汉化已启用（作者：${AUTHOR}）\n点击关闭汉化并刷新页面\n${AUTHOR_URL}`
-      : `Musicbed 汉化已关闭（作者：${AUTHOR}）\n点击重新启用并刷新页面\n${AUTHOR_URL}`;
+        ? `Musicbed界面汉化已启用（作者：${AUTHOR}）\n点击关闭汉化并刷新页面\n${AUTHOR_URL}`
+        : `Musicbed界面汉化已关闭（作者：${AUTHOR}）\n点击重新启用并刷新页面\n${AUTHOR_URL}`;
 
     button.addEventListener('click', () => {
       try {
@@ -1490,6 +1522,14 @@
     });
 
     document.documentElement.appendChild(host);
+      placeToggle(host);
+
+      // 底部播放栏出现/消失、窗口缩放或被页面移除时自动跟随
+      setInterval(() => {
+        if (!host.isConnected) document.documentElement.appendChild(host);
+      placeToggle(host);
+      }, 1000);
+      window.addEventListener('resize', () => placeToggle(host));
   }
 
   /* =========================================================================
