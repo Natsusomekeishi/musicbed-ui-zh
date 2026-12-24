@@ -1,6 +1,6 @@
-# Musicbed 汉化插件（Tampermonkey）
+# Musicbed界面汉化（Tampermonkey）
 
-> 适用于任意用户脚本管理器的 Musicbed 中文化脚本（Tampermonkey、Violentmonkey 等均可）。
+> 适用于任意用户脚本管理器的 Musicbed 界面汉化脚本（Tampermonkey、Violentmonkey 等均可）。
 > 作者：**羊阿闹** · B 站：<https://space.bilibili.com/23785358>
 
 安装后打开 [musicbed.com](https://www.musicbed.com/) 自动生效，无需额外操作。
@@ -9,11 +9,13 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 脚本名称 | Musicbed 汉化插件 |
-| 当前版本 | v1.0.1 |
+| 脚本名称 | Musicbed界面汉化 |
+| 英文名 | `musicbed-ui-zh` |
+| 当前版本 | v1.0.2 |
 | 作者 | 羊阿闹 |
-| GitHub 仓库 | <https://github.com/Natsusomekeishi/musicbed-zh-cn> |
+| GitHub 仓库 | <https://github.com/Natsusomekeishi/musicbed-ui-zh> |
 | B 站主页 | <https://space.bilibili.com/23785358> |
+| 脚本图标 | Musicbed 官方 Logo（`@icon`） |
 | 开源协议 | [GPL-3.0-or-later](./LICENSE) |
 
 ---
@@ -37,14 +39,14 @@
 ### 方式一：从 GitHub 安装（推荐）
 
 1. 安装任意用户脚本管理器，例如 [Tampermonkey](https://www.tampermonkey.net/) 或 Violentmonkey。
-2. 点击 [安装脚本](https://raw.githubusercontent.com/Natsusomekeishi/musicbed-zh-cn/main/musicbed-zh-cn.user.js)，在脚本管理器弹窗中点击「安装」。
+2. 点击 [安装脚本](https://raw.githubusercontent.com/Natsusomekeishi/musicbed-ui-zh/main/musicbed-ui-zh.user.js)，在脚本管理器弹窗中点击「安装」。
 3. 打开 <https://www.musicbed.com/>，脚本自动运行。
 
 脚本已配置 `@updateURL` / `@downloadURL`，后续版本发布后会在脚本管理器检查更新时自动获取。
 
 ### 方式二：手动安装
 
-下载本仓库的 `musicbed-zh-cn.user.js`，拖进浏览器窗口，在脚本管理器弹窗中点击「安装」。
+下载本仓库的 `musicbed-ui-zh.user.js`，拖进浏览器窗口，在脚本管理器弹窗中点击「安装」。
 也可以在脚本管理器的管理面板中「新建脚本」→ 粘贴脚本全文 → 保存。
 
 ## 开关
@@ -69,11 +71,16 @@
 
 ## 文件
 
-- `musicbed-zh-cn.user.js` —— 用户脚本本体
+- `musicbed-ui-zh.user.js` —— 用户脚本本体
 - `README.md` —— 安装、使用与自定义说明
 - `LICENSE` —— GPL-3.0 开源协议全文
 
 ## 更新日志
+
+### v1.0.2
+
+- 项目中文名改为「Musicbed界面汉化」，英文名改为 `musicbed-ui-zh`（仓库与脚本文件同步更名）
+- 脚本头像（`@icon`）改为 Musicbed 官方 Logo
 
 ### v1.0.1
 

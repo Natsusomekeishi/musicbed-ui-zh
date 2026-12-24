@@ -1,14 +1,15 @@
 // ==UserScript==
-// @name         Musicbed 中文化（羊阿闹）
-// @name:zh-CN   Musicbed 汉化插件
+// @name         Musicbed界面汉化（羊阿闹）
+// @name:zh-CN   Musicbed界面汉化
 // @namespace    https://space.bilibili.com/23785358
-// @version      1.0.1
-// @description  汉化 Musicbed 顶部导航、左侧筛选分类（流派/情绪/乐器/属性）、页脚与常用固定文案；自动适配页面跳转与动态加载内容。
+// @version      1.0.2
+// @description  Musicbed 界面汉化：翻译顶部导航、左侧筛选分类（流派/情绪/乐器/属性）、页脚与常用固定界面文案；自动适配页面跳转与动态加载内容。
 // @author       羊阿闹
-// @homepageURL  https://github.com/Natsusomekeishi/musicbed-zh-cn
-// @supportURL   https://github.com/Natsusomekeishi/musicbed-zh-cn/issues
-// @updateURL    https://raw.githubusercontent.com/Natsusomekeishi/musicbed-zh-cn/main/musicbed-zh-cn.user.js
-// @downloadURL  https://raw.githubusercontent.com/Natsusomekeishi/musicbed-zh-cn/main/musicbed-zh-cn.user.js
+// @homepageURL  https://github.com/Natsusomekeishi/musicbed-ui-zh
+// @supportURL   https://github.com/Natsusomekeishi/musicbed-ui-zh/issues
+// @updateURL    https://raw.githubusercontent.com/Natsusomekeishi/musicbed-ui-zh/main/musicbed-ui-zh.user.js
+// @downloadURL  https://raw.githubusercontent.com/Natsusomekeishi/musicbed-ui-zh/main/musicbed-ui-zh.user.js
+// @icon         https://cdn.musicbed.com/image/upload/v1523550146/favicons/android-icon-192x192.png
 // @license      GPL-3.0-or-later
 // @match        *://www.musicbed.com/*
 // @match        *://musicbed.com/*
@@ -19,9 +20,9 @@
 
 /*
  * ─────────────────────────────────────────────────────────────────────────────
- *  Musicbed 汉化插件
+ *  Musicbed界面汉化
  *  作者：羊阿闹    B 站：https://space.bilibili.com/23785358
- *  仓库：https://github.com/Natsusomekeishi/musicbed-zh-cn
+  *  仓库：https://github.com/Natsusomekeishi/musicbed-ui-zh
  *  协议：GPL-3.0-or-later
  *
  *  安装后打开 musicbed.com 自动生效，无需任何操作。
